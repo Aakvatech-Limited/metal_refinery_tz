@@ -45,7 +45,7 @@
       "label": "Customer Metal Intake",
       "options": "Metal Intake",
       "reqd": 1,
-      "unique": 1
+      "search_index": 1
     },
     {
       "fieldname": "column_layout_1_3",
@@ -136,6 +136,16 @@
       "fieldname": "remarks",
       "fieldtype": "Small Text",
       "label": "Remarks"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Toll Refining Job",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
     }
   ],
   "field_order": [
@@ -160,7 +170,8 @@
     "service_fee",
     "sales_invoice",
     "section_layout_04",
-    "remarks"
+    "remarks",
+    "amended_from"
   ],
   "permissions": [
     {
