@@ -2,7 +2,7 @@
 import frappe
 from frappe import _
 
-from metal_refinery_tz.metal_refinery_tz.services.metal_math import decimal, fine, positive
+from metal_refinery_tz.metal_refinery_tz.services.metal_math import decimal, fine, only_active, positive
 
 
 def validate_bar(doc):
@@ -62,7 +62,7 @@ def validate_bar(doc):
     others = frappe.get_all(
         "Metal Bar Register",
         filters={"refining_batch": doc.refining_batch, "metal_type": doc.metal_type},
-        fields=["name", "fine_weight"],
+        fields=["name", "fine_weight", "weight"],
     )
     allocated = sum((decimal(row.fine_weight) for row in others if row.name != doc.name), decimal(0))
     requested = decimal(doc.fine_weight)
@@ -73,6 +73,7 @@ def validate_bar(doc):
             _("Total bar fine weight ({0}) exceeds available batch fine weight ({1}); already registered: {2}")
             .format(allocated + requested, available_fine, allocated)
         )
+    validate_bar_gross_weight(doc, finished_rows, others)
     if doc.warehouse and frappe.db.get_value("Warehouse", doc.warehouse, "company") != doc.company:
         frappe.throw(_("Bar warehouse belongs to another company"))
     old = doc.get_doc_before_save()
@@ -85,7 +86,17 @@ def validate_bar(doc):
                 frappe.throw(_("Bar provenance and release status cannot be edited directly"))
 
 
+def validate_bar_gross_weight(doc, finished_rows, others):
+    """Bars cannot weigh more in total than the finished metal they were cast from."""
+    produced = sum((decimal(row.weight) for row in finished_rows), decimal(0))
+    registered = sum((decimal(row.weight) for row in others if row.name != doc.name), decimal(0))
+    if registered + decimal(doc.weight) > produced:
+        frappe.throw(_("Total bar gross weight ({0}) exceeds finished {1} output weight ({2})")
+                     .format(registered + decimal(doc.weight), doc.metal_type, produced))
+
+
 def validate_export(doc):
+    only_active(doc, "release_authorization")
     release = frappe.get_doc("Metal Release Authorization", doc.release_authorization)
     if release.docstatus != 1 or release.company != doc.company or release.customer != doc.customer:
         frappe.throw(_("Shipment requires matching submitted metal release"))
