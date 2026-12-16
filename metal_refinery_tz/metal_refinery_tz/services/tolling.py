@@ -3,7 +3,9 @@ import frappe
 from frappe import _
 from frappe.utils import getdate
 
-from metal_refinery_tz.metal_refinery_tz.services.metal_math import decimal, positive, nonnegative
+from metal_refinery_tz.metal_refinery_tz.services.metal_math import (
+    decimal, nonnegative, only_active, positive,
+)
 
 
 def validate_agreement(doc):
@@ -21,6 +23,7 @@ def validate_agreement(doc):
 
 
 def validate_job(doc):
+    only_active(doc, "metal_intake")
     agreement = frappe.get_doc("Toll Refining Agreement", doc.agreement)
     intake = frappe.get_doc("Metal Intake", doc.metal_intake)
     batch = frappe.get_doc("Refining Batch", doc.refining_batch)
