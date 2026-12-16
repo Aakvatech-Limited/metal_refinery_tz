@@ -27,7 +27,8 @@
       "fieldtype": "Link",
       "label": "Originating Refining Batch",
       "options": "Refining Batch",
-      "read_only": 1
+      "read_only": 1,
+      "search_index": 1
     },
     {
       "fieldname": "source_output_row",
@@ -58,7 +59,7 @@
       "fieldname": "status",
       "fieldtype": "Select",
       "label": "Lot Status",
-      "options": "Available\nIn Process\nClosed",
+      "options": "Available\nPartly Consumed\nConsumed\nBarred",
       "default": "Available",
       "read_only": 1
     },
@@ -78,7 +79,7 @@
       "fieldname": "owner_party_type",
       "fieldtype": "Select",
       "label": "Owner Party Type",
-      "options": "Supplier\nCustomer"
+      "options": "\nSupplier\nCustomer"
     },
     {
       "fieldname": "owner_party",
