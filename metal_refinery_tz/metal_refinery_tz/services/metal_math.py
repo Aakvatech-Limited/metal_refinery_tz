@@ -47,3 +47,19 @@ def same_company(doc, referenced_doctype, name):
 def submitted(doctype, name):
     if frappe.db.get_value(doctype, name, "docstatus") != 1:
         frappe.throw(_("{0} {1} must be submitted").format(doctype, name))
+
+
+def only_active(doc, fieldname):
+    """Allow one non-cancelled document per linked record, so a cancelled one can be redone."""
+    value = doc.get(fieldname)
+    if not value:
+        return
+    # No unique index (amend needs a second row), so lock the linked record to
+    # stop two concurrent saves from both passing the check.
+    frappe.db.get_value(doc.meta.get_field(fieldname).options, value, "name", for_update=True)
+    other = frappe.db.exists(doc.doctype, {
+        fieldname: value, "docstatus": ("<", 2), "name": ("!=", doc.name),
+    })
+    if other:
+        frappe.throw(_("{0} {1} is already used by {2} {3}").format(
+            doc.meta.get_label(fieldname), value, doc.doctype, other))
