@@ -37,8 +37,9 @@ def validate_transfer(doc):
         lot = frappe.get_doc("Metal Lot", row.metal_lot)
         if lot.company != doc.company or lot.warehouse != doc.source_warehouse:
             frappe.throw(_("Lot company or current custody warehouse mismatch"))
-        if lot.status != "Available" or lot.uom != row.uom:
-            frappe.throw(_("Lot must be available and use the same UOM"))
+        require_available(lot)
+        if lot.uom != row.uom:
+            frappe.throw(_("Lot {0} must use the same UOM").format(lot.name))
         positive(row.weight, _("Transfer weight"))
         if abs(decimal(row.weight) - decimal(lot.initial_weight)) > decimal("0.000001"):
             frappe.throw(_("Only whole-lot transfers are supported"))
@@ -80,8 +81,9 @@ def validate_count(doc):
         lot = frappe.get_doc("Metal Lot", row.metal_lot)
         if lot.company != doc.company or lot.warehouse != doc.warehouse:
             frappe.throw(_("Count lot is not in the selected company and warehouse"))
-        if lot.uom != row.uom or lot.status != "Available":
-            frappe.throw(_("Lot UOM or availability does not match"))
+        require_available(lot)
+        if lot.uom != row.uom:
+            frappe.throw(_("Lot {0} must use the same UOM").format(lot.name))
         _unprocessed(lot.name)
         nonnegative(row.counted_weight, _("Counted weight"))
         row.recorded_weight = lot.initial_weight
@@ -95,3 +97,9 @@ def validate_count(doc):
             or ex.reference_doctype != "Metal Custody Count"
             or ex.reference_name != doc.name):
             frappe.throw(_("Approved exception must reference this custody count"))
+
+
+def require_available(lot):
+    if lot.status != "Available":
+        frappe.throw(_("Lot {0} is {1}; only Available lots can be moved or counted")
+                     .format(lot.name, lot.status))
