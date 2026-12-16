@@ -3,12 +3,15 @@
 Run with: bench --site SITE run-tests --app metal_refinery_tz
 """
 import unittest
+from decimal import Decimal
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import frappe
 
 from metal_refinery_tz.metal_refinery_tz.services.bullion import validate_bar
+
+ROUNDS = "metal_refinery_tz.metal_refinery_tz.services.refining_rounds"
 
 
 def _bar(fine_gross, name=None):
@@ -29,7 +32,7 @@ def _bar(fine_gross, name=None):
     )
 
 
-def _batch(input_fine=100, finished_fine=100):
+def _batch(input_fine=100, finished_fine=100, finished_gross=1000):
     return SimpleNamespace(
         name="RBAT-TEST-001",
         docstatus=1,
@@ -37,29 +40,43 @@ def _batch(input_fine=100, finished_fine=100):
         metal_type="Gold",
         ownership="Company Owned",
         weight_uom="Gram",
-        inputs=[SimpleNamespace(fine_weight=input_fine)],
-        outputs=[SimpleNamespace(output_type="Finished Metal", fine_weight=finished_fine)],
+        final_assay_confirmed=1,
+        finished_fine=finished_fine,
+        inputs=[SimpleNamespace(metal_type="Gold", fine_weight=input_fine)],
+        outputs=[SimpleNamespace(output_type="Finished Metal", metal_type="Gold",
+                                 output_lot="LOT-FIN", weight=finished_gross)],
     )
+
+
+def _existing(name, fine_weight, weight=0):
+    return SimpleNamespace(name=name, fine_weight=fine_weight, weight=weight)
+
+
+def _only_reconciliation_exists(doctype, *args, **kwargs):
+    return doctype == "Refining Batch Reconciliation"
 
 
 class TestBarFineWeight(unittest.TestCase):
     def _validate(self, bar, batch, existing=None):
         with (
-            patch("frappe.qb"),
+            patch("frappe.qb", new=MagicMock()),
             patch("frappe.get_doc", return_value=batch),
             patch("frappe.get_all", return_value=existing or []),
+            patch("frappe.db.exists", side_effect=_only_reconciliation_exists),
+            patch(f"{ROUNDS}.require_final_outputs",
+                  return_value={"Gold": Decimal(str(batch.finished_fine))}),
         ):
             validate_bar(bar)
 
     def test_exact_available_quantity_is_allowed(self):
         bar = _bar(40)
-        self._validate(bar, _batch(100, 95), [SimpleNamespace(name="OLD", fine_weight=55)])
+        self._validate(bar, _batch(100, 95), [_existing("OLD", 55)])
         self.assertEqual(bar.fine_weight, 40)
 
     def test_multiple_bars_cannot_exceed_finished_output(self):
         with self.assertRaises(frappe.ValidationError):
             self._validate(
-                _bar(46), _batch(100, 95), [SimpleNamespace(name="OLD", fine_weight=50)]
+                _bar(46), _batch(100, 95), [_existing("OLD", 50)]
             )
 
     def test_incorrect_finished_output_cannot_exceed_input_purity(self):
@@ -74,11 +91,21 @@ class TestBarFineWeight(unittest.TestCase):
         bar = _bar(40, name="SAME")
         self._validate(
             bar, _batch(100, 100),
-            [SimpleNamespace(name="SAME", fine_weight=40), SimpleNamespace(name="OTHER", fine_weight=60)],
+            [_existing("SAME", 40), _existing("OTHER", 60)],
         )
 
     def test_no_one_microgram_overage_is_permitted(self):
         with self.assertRaises(frappe.ValidationError):
             self._validate(_bar(0.000002), _batch(1, 1), [
-                SimpleNamespace(name="OLD", fine_weight=0.999999)
+                _existing("OLD", 0.999999)
             ])
+
+    def test_bar_gross_weight_cannot_exceed_finished_output(self):
+        with self.assertRaises(frappe.ValidationError):
+            self._validate(_bar(30), _batch(100, 100, finished_gross=50), [_existing("OLD", 25, weight=25)])
+
+    def test_unconfirmed_final_assay_blocks_bars(self):
+        batch = _batch()
+        batch.final_assay_confirmed = 0
+        with self.assertRaises(frappe.ValidationError):
+            self._validate(_bar(1), batch)

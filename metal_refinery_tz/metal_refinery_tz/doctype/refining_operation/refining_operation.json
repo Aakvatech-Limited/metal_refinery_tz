@@ -88,6 +88,16 @@
       "fieldname": "notes",
       "fieldtype": "Small Text",
       "label": "Notes"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Refining Operation",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
     }
   ],
   "field_order": [
@@ -105,7 +115,8 @@
     "column_layout_3_2",
     "job_card",
     "section_layout_04",
-    "notes"
+    "notes",
+    "amended_from"
   ],
   "permissions": [
     {

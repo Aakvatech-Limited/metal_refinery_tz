@@ -26,13 +26,17 @@
       "fieldname": "metal_intake",
       "fieldtype": "Link",
       "label": "Metal Intake",
-      "options": "Metal Intake"
+      "options": "Metal Intake",
+      "search_index": 1,
+      "description": "For incoming metal. Leave Assayed Metal Lot empty"
     },
     {
       "fieldname": "metal_lot",
       "fieldtype": "Link",
       "label": "Assayed Metal Lot",
-      "options": "Metal Lot"
+      "options": "Metal Lot",
+      "search_index": 1,
+      "description": "For refinery output lots only. Leave Metal Intake empty"
     },
     {
       "fieldname": "column_layout_1_2",
@@ -40,9 +44,10 @@
     },
     {
       "fieldname": "sample_id",
-      "fieldtype": "Data",
+      "fieldtype": "Autocomplete",
       "label": "Sample ID",
-      "reqd": 1
+      "reqd": 1,
+      "description": "Pick a sample recorded on the Metal Intake; for an output lot a new ID is suggested"
     },
     {
       "fieldname": "method",
@@ -79,7 +84,8 @@
       "fieldname": "sample_weight",
       "fieldtype": "Float",
       "label": "Sample Weight",
-      "reqd": 1
+      "reqd": 1,
+      "description": "Filled from the intake sample; lower it if only part of the sample was tested"
     },
     {
       "fieldname": "uom",
@@ -119,6 +125,16 @@
       "fieldname": "remarks",
       "fieldtype": "Small Text",
       "label": "Remarks"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Metal Assay",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
     }
   ],
   "field_order": [
@@ -140,7 +156,8 @@
     "section_layout_03",
     "results",
     "section_layout_04",
-    "remarks"
+    "remarks",
+    "amended_from"
   ],
   "permissions": [
     {

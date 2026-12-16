@@ -37,7 +37,8 @@
       "fieldtype": "Link",
       "label": "Refining Batch",
       "options": "Refining Batch",
-      "reqd": 1
+      "reqd": 1,
+      "search_index": 1
     },
     {
       "fieldname": "metal_type",

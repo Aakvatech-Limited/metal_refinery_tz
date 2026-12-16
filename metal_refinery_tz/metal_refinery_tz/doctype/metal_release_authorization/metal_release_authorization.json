@@ -101,6 +101,16 @@
       "fieldname": "remarks",
       "fieldtype": "Small Text",
       "label": "Remarks"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Metal Release Authorization",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
     }
   ],
   "field_order": [
@@ -119,7 +129,8 @@
     "section_layout_03",
     "bars",
     "section_layout_04",
-    "remarks"
+    "remarks",
+    "amended_from"
   ],
   "permissions": [
     {

@@ -49,7 +49,7 @@ def create_lot(doc):
         "company": doc.company,
         "metal_type": doc.metal_type,
         "ownership": doc.ownership,
-        "owner_party_type": "Customer" if doc.ownership == "Customer Owned" else "Supplier",
+        "owner_party_type": doc.party_type,
         "owner_party": doc.party,
         "initial_weight": doc.net_weight,
         "uom": doc.uom,

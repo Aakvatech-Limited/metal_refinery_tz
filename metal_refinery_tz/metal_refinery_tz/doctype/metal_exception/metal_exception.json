@@ -83,6 +83,16 @@
       "fieldname": "approval_date",
       "fieldtype": "Date",
       "label": "Approval Date"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Metal Exception",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
     }
   ],
   "field_order": [
@@ -98,7 +108,8 @@
     "resolution",
     "section_layout_03",
     "approved_by",
-    "approval_date"
+    "approval_date",
+    "amended_from"
   ],
   "permissions": [
     {

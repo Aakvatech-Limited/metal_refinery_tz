@@ -17,7 +17,8 @@
       "options": "Metal Lot",
       "reqd": 1,
       "in_list_view": 1,
-      "columns": 3
+      "columns": 3,
+      "search_index": 1
     },
     {
       "fieldname": "metal_type",
@@ -25,7 +26,8 @@
       "label": "Metal Type",
       "options": "Metal Type",
       "reqd": 1,
-      "in_list_view": 0
+      "in_list_view": 0,
+      "fetch_from": "metal_lot.metal_type"
     },
     {
       "fieldname": "ownership",
@@ -33,23 +35,27 @@
       "label": "Ownership",
       "options": "Company Owned\nCustomer Owned",
       "reqd": 1,
-      "in_list_view": 0
+      "in_list_view": 0,
+      "fetch_from": "metal_lot.ownership"
     },
     {
       "fieldname": "input_weight",
       "fieldtype": "Float",
       "label": "Input Weight",
-      "reqd": 1,
+      "reqd": 0,
       "in_list_view": 1,
-      "columns": 2
+      "columns": 2,
+      "description": "Leave empty to use the lot's remaining weight"
     },
     {
       "fieldname": "purity_percent",
       "fieldtype": "Percent",
       "label": "Purity (%)",
-      "reqd": 1,
+      "reqd": 0,
       "in_list_view": 1,
-      "columns": 2
+      "columns": 2,
+      "read_only": 1,
+      "description": "Taken from the input assay"
     },
     {
       "fieldname": "fine_weight",
@@ -65,13 +71,15 @@
       "label": "Weight UOM",
       "options": "UOM",
       "reqd": 1,
-      "in_list_view": 0
+      "in_list_view": 0,
+      "fetch_from": "metal_lot.uom"
     },
     {
       "fieldname": "input_assay",
       "fieldtype": "Link",
       "label": "Input Composition Assay",
-      "options": "Metal Assay"
+      "options": "Metal Assay",
+      "description": "Filled with the latest valid assay when empty"
     }
   ],
   "field_order": [

@@ -93,6 +93,16 @@
       "fieldname": "notes",
       "fieldtype": "Small Text",
       "label": "Notes"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Metal Price Fixing",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
     }
   ],
   "field_order": [
@@ -110,7 +120,8 @@
     "currency",
     "weight_uom",
     "section_layout_03",
-    "notes"
+    "notes",
+    "amended_from"
   ],
   "permissions": [
     {
