@@ -9,7 +9,8 @@ import frappe
 from frappe import _
 from frappe.utils import getdate
 
-from metal_refinery_tz.metal_refinery_tz.services.metal_math import decimal, fine, weight
+from metal_refinery_tz.metal_refinery_tz.services.batch_inputs import latest_final_intake_assay
+from metal_refinery_tz.metal_refinery_tz.services.metal_math import decimal, fine
 
 
 def latest_assay(lot_name, final_only=False):
@@ -32,13 +33,18 @@ def latest_assay(lot_name, final_only=False):
 
 def assert_input_assay(row, lot):
     if not lot.source_refining_batch:
-        if row.input_assay:
-            assay = frappe.get_doc("Metal Assay", row.input_assay)
-            if assay.docstatus != 1 or assay.company != lot.company or assay.metal_intake != lot.intake:
-                frappe.throw(_("Input assay must be a submitted assay for the original intake"))
-            result = next((r for r in assay.results if r.metal_type == row.metal_type), None)
-            if not result or abs(decimal(result.purity_percent) - decimal(row.purity_percent)) > Decimal("0.000001"):
-                frappe.throw(_("Original lot input purity must match its selected assay"))
+        latest = latest_final_intake_assay(lot.intake)
+        if not latest:
+            frappe.throw(_("Intake lot {0} needs a submitted final assay before refining").format(lot.name))
+        if row.input_assay != latest:
+            frappe.throw(_("Input assay for {0} must be the latest final intake assay {1}")
+                         .format(lot.name, latest))
+        assay = frappe.get_doc("Metal Assay", row.input_assay)
+        if assay.company != lot.company:
+            frappe.throw(_("Input assay must belong to the lot company"))
+        result = next((r for r in assay.results if r.metal_type == row.metal_type), None)
+        if not result or abs(decimal(result.purity_percent) - decimal(row.purity_percent)) > Decimal("0.000001"):
+            frappe.throw(_("Original lot input purity must match its selected assay"))
         return
     if not row.input_assay:
         frappe.throw(_("Refined input lot {0} requires a submitted assay").format(lot.name))
