@@ -159,7 +159,15 @@
       "fieldname": "output_fine_weight",
       "fieldtype": "Float",
       "label": "Total Accounted Fine Weight",
-      "read_only": 1
+      "read_only": 1,
+      "description": "Recovered fine weight of the batch metal; excludes process loss rows"
+    },
+    {
+      "fieldname": "declared_loss_fine_weight",
+      "fieldtype": "Float",
+      "label": "Declared Process Loss Fine Weight",
+      "read_only": 1,
+      "precision": "6"
     },
     {
       "fieldname": "column_layout_5_3",
@@ -180,6 +188,16 @@
       "fieldname": "notes",
       "fieldtype": "Small Text",
       "label": "Notes"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Refining Batch",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
     }
   ],
   "field_order": [
@@ -209,10 +227,12 @@
     "input_fine_weight",
     "column_layout_5_2",
     "output_fine_weight",
+    "declared_loss_fine_weight",
     "column_layout_5_3",
     "unaccounted_fine_weight",
     "section_layout_06",
-    "notes"
+    "notes",
+    "amended_from"
   ],
   "permissions": [
     {
