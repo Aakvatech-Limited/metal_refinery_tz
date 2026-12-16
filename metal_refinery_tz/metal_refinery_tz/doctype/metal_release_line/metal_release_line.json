@@ -17,7 +17,8 @@
       "reqd": 1,
       "unique": 1,
       "in_list_view": 1,
-      "columns": 2
+      "columns": 2,
+      "search_index": 1
     },
     {
       "fieldname": "gross_weight",
