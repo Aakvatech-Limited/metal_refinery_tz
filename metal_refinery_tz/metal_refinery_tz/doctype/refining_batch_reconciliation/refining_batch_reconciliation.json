@@ -21,7 +21,7 @@
       "label": "Refining Batch",
       "options": "Refining Batch",
       "reqd": 1,
-      "unique": 1
+      "search_index": 1
     },
     {
       "fieldname": "company",
@@ -80,6 +80,19 @@
       "read_only": 1
     },
     {
+      "fieldname": "section_layout_balance",
+      "fieldtype": "Section Break",
+      "label": "Balance by Metal"
+    },
+    {
+      "fieldname": "metal_balance",
+      "fieldtype": "Table",
+      "label": "Balance by Metal",
+      "options": "Refining Reconciliation Metal",
+      "read_only": 1,
+      "description": "Input, recovered and declared loss for every metal, including byproducts"
+    },
+    {
       "fieldname": "section_layout_03",
       "fieldtype": "Section Break",
       "label": "Variance Review"
@@ -88,7 +101,8 @@
       "fieldname": "tolerance",
       "fieldtype": "Float",
       "label": "Approved Tolerance",
-      "reqd": 1
+      "reqd": 0,
+      "description": "Defaults to the Default Loss Tolerance in Metal Refinery Settings and cannot exceed it"
     },
     {
       "fieldname": "variance_reason",
@@ -104,6 +118,16 @@
       "fieldtype": "Link",
       "label": "Approved Exception",
       "options": "Metal Exception"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "Refining Batch Reconciliation",
+      "print_hide": 1,
+      "read_only": 1,
+      "search_index": 1
     }
   ],
   "field_order": [
@@ -119,11 +143,14 @@
     "accounted_fine_weight",
     "column_layout_2_3",
     "variance_fine_weight",
+    "section_layout_balance",
+    "metal_balance",
     "section_layout_03",
     "tolerance",
     "variance_reason",
     "column_layout_3_2",
-    "approved_exception"
+    "approved_exception",
+    "amended_from"
   ],
   "permissions": [
     {
