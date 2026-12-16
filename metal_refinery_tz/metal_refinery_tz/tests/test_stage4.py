@@ -34,6 +34,9 @@ class TestStage4(unittest.TestCase):
             )],
             sales_invoice=None, delivery_note=None,
         )
-        with patch("frappe.get_doc", return_value=release):
+        with (
+            patch("frappe.get_doc", return_value=release),
+            patch("metal_refinery_tz.metal_refinery_tz.services.bullion.only_active"),
+        ):
             with self.assertRaises(frappe.ValidationError):
                 validate_export(doc)
