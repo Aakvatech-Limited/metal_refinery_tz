@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-07 13:06:25.865171",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "metal_type",
+  "input_fine_weight",
+  "recovered_fine_weight",
+  "declared_loss_fine_weight",
+  "variance_fine_weight"
+ ],
+ "fields": [
+  {
+   "fieldname": "metal_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Metal Type",
+   "options": "Metal Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "input_fine_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Input Fine Weight",
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recovered_fine_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Recovered Fine Weight",
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "declared_loss_fine_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Declared Loss Fine Weight",
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_fine_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Variance Fine Weight",
+   "precision": "6",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-07 13:06:25.865171",
+ "modified_by": "Administrator",
+ "module": "Metal Refinery TZ",
+ "name": "Refining Reconciliation Metal",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
